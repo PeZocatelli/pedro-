@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Pedro Zocatelli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    /* RESET E FONT */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #fff;
+      color: #333;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 220px;
+      background: #007bff;
+      color: #fff;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+    .sidebar ul { list-style: none; margin-top: 20px; }
+    .sidebar ul li { margin: 15px 0; }
+    .sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
+      word-break: break-word;
+    }
+    .sidebar ul li a:hover { opacity: 0.8; }
+    .logo { font-size: 18px; font-weight: bold; word-break: break-word; }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: #007bff;
+      z-index: 1001;
+      cursor: pointer;
+    }
+    .hamburger.active i { transform: rotate(90deg); transition: 0.3s; }
+
+    /* CONTEÚDO */
+    .content {
+      margin-left: 240px;
+      padding: 30px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      word-wrap: break-word;
+    }
+
+    /* SEÇÕES */
+    section h2 { 
+      font-size: 28px; 
+      margin-bottom: 18px; 
+      color: #007bff; 
+      font-weight: 700; 
+      max-width: 100%;
+      word-wrap: break-word;
+      text-align: center;
+    }
+    section p { 
+      font-size: 16px; 
+      line-height: 1.6; 
+      margin: 10px auto; /* centraliza horizontalmente */
+      color: #333;
+      max-width: 800px; /* largura máxima para não passar da tela */
+      word-wrap: break-word; /* quebra palavras grandes */
+      text-align: center; /* centraliza o texto */
+    }
+    section a { 
+      color: #007bff; 
+      font-weight: 500; 
+      text-decoration: none; 
+      transition: 0.3s;
+      word-break: break-word;
+    }
+    section a:hover { text-decoration: underline; color: #0056b3; }
+
+    /* PROJETOS */
+    .projetos-container {
+      display: flex;
+      flex-wrap: wrap; /* permite quebra de linha em telas pequenas */
+      gap: 15px;
+      justify-content: center; /* centraliza os cards */
+      max-width: 100%;
+    }
+.card {
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 8px;
+  flex: 1 1 220px; /* antes era 280px, agora menor */
+  max-width: 950px; /* define um tamanho máximo menor */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  word-wrap: break-word;
+  text-align: center; /* centraliza título e texto */
+  margin: 0 auto; /* centraliza o card no container */
+}
+
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #0056b3;
+      font-weight: 600;
+      word-wrap: break-word;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #555;
+      word-wrap: break-word;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+
+    .card-links {
+      display: flex;
+      justify-content: center; /* centraliza os links */
+      gap: 10px; /* espaço entre os links */
+      flex-wrap: wrap; /* quebra em telas pequenas */
+      margin-top: 10px;
+    }
+
+    .card-links a {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 600px) {
+      .content {
+        padding: 20px;
+        margin-left: 0; /* remove a sidebar fixa */
+      }
+
+      .sidebar {
+        position: fixed;
+        width: 200px;
+        transform: translateX(-220px);
+        transition: transform 0.3s;
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .projetos-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HAMBURGER -->
+<button class="hamburger"><i data-feather="menu"></i></button>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="logo">Pedro Zocatelli</div>
+  <ul>
+    <li><a href="#sobre"><i data-feather="user"></i> Sobre</a></li>
+    <li><a href="contato.html"><i data-feather="mail"></i> Contato</a></li>
+  </ul>
+</nav>
+
+<!-- CONTEÚDO -->
+<main class="content">
+  <section id="sobre" class="section fade-in">
+    <h2>Sobre mim</h2>
+    <p>Meu nome é <strong>Pedro Zocatelli</strong>, tenho 18 anos e moro em Caçapava, São Paulo.  
+    Atualmente, estou no 3º ano do Ensino Médio e cursando <strong>Desenvolvimento de Sistemas</strong> no SENAI-SP.  
+    Com habilidades destacadas em <strong>Front-End, PHP e CSS</strong>.  
+    Já desenvolvi projetos práticos, como o <strong>Cinelentes</strong>.</p>
+  </section>
+
+  <section id="projetos" class="section fade-in">
+    <h2>Projetos</h2>
+    <div class="projetos-container">
+      <div class="card">
+        <h3>Cinelentes</h3>
+        <p>
+          O projeto <strong>Cinelentes</strong> visa fomentar a cultura no ambiente escolar, democratizando o acesso ao cinema e outras linguagens artísticas.  
+          Ele promove interação, debate e criatividade entre alunos, professores e a comunidade escolar, abordando mensalmente temas relacionados a datas comemorativas.
+        </p>
+        <div class="card-links">
+          <a href="http://localhost/Cinelentes-Novo-main/" target="_blank">Ver Projeto</a>
+          <a href="https://github.com/victorkoba/Cinelentes-Novo" target="_blank">Ver Código</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  feather.replace();
+
+  // HAMBURGER MENU
+  const hamburger = document.querySelector('.hamburger');
+  const sidebar = document.querySelector('.sidebar');
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.toggle('active');
+    hamburger.classList.toggle('active');
+  });
+</script>
+</body>
+</html>
